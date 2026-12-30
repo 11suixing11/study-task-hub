@@ -1,0 +1,9 @@
+<resources>
+    <style name="Hub" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#F7F8FF</item>
+        <item name="android:colorAccent">#545FB8</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

@@ -1,0 +1,132 @@
+{
+  "version": "0.4.0-preview",
+  "built": "2026-12-28",
+  "build_timezone": "+08:00",
+  "target": "x86_64-pc-windows-gnu",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.4.0",
+  "files": [
+    {
+      "file": "使用说明.txt",
+      "bytes": 2949,
+      "sha256": "6C0B395F4837E23B07E4D1D786B1C629EA7D1412666353F9E26D652B84516309"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "empty.png",
+      "bytes": 1886977,
+      "sha256": "D0407557EC8DD28D14AC4187F35B29A1EE8995DAC9F6CB6339F182540146FE49"
+    },
+    {
+      "file": "inbox.png",
+      "bytes": 1112347,
+      "sha256": "A0D66D0462AFF24D75540E8DF7F50E23EF9915242FA33765280FCC4925315CD8"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 1339917,
+      "sha256": "5512BE88F46623F3CF53AE643BFCBD94E3B9943BA063448000C3B10556EA990C"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 576,
+      "sha256": "E8ECCE192837FDF85B40EAFF9CB6D52BECB31FE1789894AA32C20041C3004C9E"
+    },
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 39296063,
+      "sha256": "1C4539A20BE3959DD3E5EC029B381EA6DF032C992A0A2F0DB154A2D539C77D93"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.4.0-preview-win64.zip",
+    "bytes": 17315186,
+    "sha256": "EE62BB05291CF3941BE58EA51F7B5D9AAEF76CAFD98073A630D9AAF794997BE8"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets --locked --offline -D warnings",
+    "build": "release --workspace --locked --offline",
+    "tests": {
+      "app": 9,
+      "app_retry": 4,
+      "desktop": 16,
+      "domain": 6,
+      "inbox": 2,
+      "migration": 8,
+      "repository": 4
+    },
+    "automated_passed": 49,
+    "separate_windows_shell_smoke": "Shell_NotifyIconW accepted",
+    "webview2": "isolated loopback 200/401/403/429 and clear",
+    "inbox": "3 simulated classes, one failure, one review, one complete. Retry via single and batch actions added 1 task, kept other revisions and the review, 7 requests including account and catalog.",
+    "guards": [
+      "stale selection and run",
+      "scope mismatch",
+      "identity switch",
+      "cancellation",
+      "automatic sync paused on login expiry",
+      "retry does not postpone full sync",
+      "transaction rollback",
+      "v0.2.0 preview reports"
+    ],
+    "gpu_preview": {
+      "modes": [
+        "preview",
+        "inbox",
+        "empty"
+      ],
+      "logical_sizes": [
+        "1210x760",
+        "1020x645"
+      ],
+      "scale": "150%",
+      "pixels": [
+        "1815x1140",
+        "1530x968"
+      ],
+      "data": "in-memory fixtures only"
+    },
+    "unpacked_sha256": true,
+    "release_demo_memory_only": true,
+    "isolated_starts": 2,
+    "sqlite_integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "restart_marker": true,
+    "legacy_report_fixture": true,
+    "no_automatic_profile_creation": true,
+    "task_list": [
+      "filtered 24 hour counts and controls at minimum size",
+      "first launch, no matches, unattempted and failed reads",
+      "countdown only for trusted active dates without review",
+      "estimated and expired dates do not hide platform warnings",
+      "jump to review item below the visible rows"
+    ],
+    "embedded_artwork": [
+      "campus.png",
+      "kitten.png",
+      "delivery.png",
+      "icon.png"
+    ],
+    "unpacked_files_verified": 8,
+    "sha256sums_entries": 7,
+    "sqlite_schema": "STHR v1"
+  },
+  "unverified": [
+    "live PTA sign-in, renewal and task navigation",
+    "visible notification banner",
+    "production database and legacy encrypted links",
+    "Android and Linux",
+    "automatic imports from platforms other than PTA are not implemented"
+  ]
+}

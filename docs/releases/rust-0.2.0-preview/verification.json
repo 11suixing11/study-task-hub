@@ -1,0 +1,72 @@
+{
+  "version": "0.2.0-preview",
+  "built": "2026-12-27",
+  "target": "x86_64-pc-windows-gnu",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.2.0",
+  "files": [
+    {
+      "file": "preview.png",
+      "bytes": 469926,
+      "sha256": "CFB435A722B0FF764D18E55BAAE31A7AFED24F58BA91F5E551C03E1E2B51465C"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 422,
+      "sha256": "BB014731C0EDD480FBF01CA5624F9991769C1060709536EE30A2CA455795C6DB"
+    },
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 37441612,
+      "sha256": "BC5B3D9E3BF8EDAC94BD803F335D994F337CAACA1BC91AC334CB175A398CDD05"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    },
+    {
+      "file": "使用说明.txt",
+      "bytes": 1744,
+      "sha256": "6595B271E6C8C4B9173080FFCA8796A1A32EDF75CBF16C00EC274CA86B69CD27"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.2.0-preview-win64.zip",
+    "bytes": 13078346,
+    "sha256": "76E8A4E8439C35DA0EB553FA9B4C7239C63AB041016C2444A87B8489C5ABF792"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets -D warnings",
+    "tests": {
+      "app": 9,
+      "desktop": 7,
+      "domain": 6,
+      "migration": 8,
+      "repository": 4
+    },
+    "separate_windows_shell_smoke": "Shell_NotifyIconW accepted",
+    "webview2": "isolated profile with loopback only, 200/401/403/429 and clear",
+    "dpapi": "synthetic link round trip, restart, corrupted ciphertext preservation",
+    "gpu_preview": "in-memory simulated PTA sync",
+    "unpacked_sha256": true,
+    "release_demo_memory_only": true,
+    "isolated_starts": 2,
+    "sqlite_integrity_check": "ok",
+    "restart_marker": true,
+    "no_automatic_profile_creation": true
+  },
+  "unverified": [
+    "live PTA sign-in, account and task navigation",
+    "visible notification banner",
+    "legacy database and encrypted links",
+    "Android and Linux"
+  ]
+}

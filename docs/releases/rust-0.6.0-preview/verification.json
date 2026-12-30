@@ -1,0 +1,186 @@
+{
+  "version": "0.6.0-preview",
+  "built": "2026-12-28",
+  "build_timezone": "+08:00",
+  "target": "x86_64-pc-windows-gnu",
+  "rustc": "1.100.1",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.6.0",
+  "files": [
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 40192881,
+      "sha256": "A2FB0EDC0827EA4905C03E8F04FC941E155DDD71F216AA208AFE43E5290FEBAA"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    },
+    {
+      "file": "使用说明.txt",
+      "bytes": 3799,
+      "sha256": "7460529735C364EFAD5DE9769B1D9568B2E547695944D4452048211CBE2BD53F"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 1401519,
+      "sha256": "ECF9D08092518635CEC4F0417633C76AEAF95BDE131FA21078C8DE8FBD07F1A3"
+    },
+    {
+      "file": "empty.png",
+      "bytes": 1896446,
+      "sha256": "D808B6790637DE42DA11A35F772583FB1246032D0B7510D89AC9E38354E2415A"
+    },
+    {
+      "file": "inbox.png",
+      "bytes": 1088155,
+      "sha256": "DEEBDC37919A1D3DDBD9ECCFB1382C7716B97A76A3747A8039B0E75AD0984741"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 569,
+      "sha256": "5D3DF2D5CBEC75D422C15050B9F38B957AC814C005400FC4E713C4EDAC596BD5"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.6.0-preview-win64.zip",
+    "bytes": 17680249,
+    "sha256": "285A98B85F26D4A623EF21AF0870A3B1271A53E760B6A66796D7954AFA2A2B34"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets --locked --offline -D warnings",
+    "build": "release --workspace --locked --offline",
+    "tests": {
+      "disappearance": 9,
+      "freshness": 7,
+      "app_notification_privacy": 2,
+      "pta": 9,
+      "rebase": 10,
+      "retry": 4,
+      "desktop": 123,
+      "priority_history": 6,
+      "rules": 6,
+      "search": 4,
+      "store": 4,
+      "bulk": 11,
+      "course_health": 4,
+      "inbox": 2,
+      "migration": 8,
+      "store_notification_privacy": 3,
+      "presets": 7,
+      "preview_upgrade": 1,
+      "quiet_hours": 5,
+      "repository": 4,
+      "timeline": 9
+    },
+    "automated_passed": 238,
+    "workspace_runs": 3,
+    "ignored_per_run": [
+      "tests::shell_smoke (manual local Windows notification)"
+    ],
+    "release_mode_subset": {
+      "passed": 50,
+      "filters": [
+        "study::",
+        "study_button_opens",
+        "browser::"
+      ]
+    },
+    "study_pages": {
+      "specs": {
+        "act": 53,
+        "media": 28,
+        "platforms": 40,
+        "profiles": 4,
+        "scan": 124
+      },
+      "demo": {
+        "score": "3/3",
+        "duplicate_blocked": true,
+        "paused": true,
+        "rate": 2,
+        "media": [
+          "playing",
+          "next",
+          "playing",
+          "ended"
+        ]
+      },
+      "http_requests": 0
+    },
+    "study_page_runner": "python -B scripts/test-study-pages.py",
+    "study_platform_fixtures": [
+      "chaoxing",
+      "pta",
+      "mooc",
+      "zhihuishu"
+    ],
+    "study_guardrails": [
+      "First scan after NavigationCompleted without fixed delay or retry",
+      "Incomplete or changed preview, manual input conflicts, login and verification, one explicit confirmation per submission",
+      "Demo uses the built-in bank and leaves task state and progress intact",
+      "Local bank protected using Windows DPAPI. Task progress retained across reopen and exit without drawing"
+    ],
+    "webview2_local_import": {
+      "requests": 12,
+      "probe": 4,
+      "sync": 7,
+      "expired_login": 1,
+      "transport": "loopback only, synthetic data",
+      "account_sign_in": false,
+      "concurrent_rounds": 10,
+      "processes_per_round": 4,
+      "passed_pairs": 40,
+      "paired_tests": [
+        "local_webview_pta_sync_survives_login_expiry_and_reopen",
+        "isolated_webview_reads_local_json_and_clears"
+      ],
+      "missing_content_callback": "Verified with closed HTTP listener, exact completed JSON document, changed address rejected, oversized reply and cancellation respected"
+    },
+    "gpu_preview": {
+      "modes": [
+        "study",
+        "preview",
+        "inbox",
+        "empty"
+      ],
+      "logical_sizes": [
+        "1210x760",
+        "1020x645"
+      ],
+      "pixels": [
+        "1815x1140",
+        "1530x968"
+      ],
+      "data": "in-memory fixtures only"
+    },
+    "preview_script_tests": 11,
+    "unpacked_sha256": true,
+    "unpacked_files_verified": 8,
+    "sha256sums_entries": 7,
+    "zip_crc": true,
+    "unpacked_tree_unchanged_after_exit": true,
+    "release_demo_memory_only": true,
+    "isolated_starts": 2,
+    "sqlite_integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "restart_marker": true,
+    "no_automatic_profile_creation": true,
+    "sqlite_schema": "STHR v1"
+  },
+  "unverified": [
+    "Live sign-in, renewal, task navigation, quiz submission, media playback and progress on the four actual platforms",
+    "Windows notification banner and manual shell smoke",
+    "Production data and legacy encrypted links",
+    "Automatic imports other than PTA",
+    "Android and Linux Rust clients"
+  ]
+}

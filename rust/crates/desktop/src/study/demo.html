@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>学习助手 · 离线演示</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { --green: #08785d; --line: #dce7e2; --muted: #637971 }
+    body {
+      margin: auto; max-width: 1024px; padding: 0 24px 24px;
+      color: #173a32; background: radial-gradient(ellipse at top left, #e1f4eb, transparent 60%), #f3f7f5;
+      font: 15px/1.5 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    }
+    header, .row, h1, h2, button, label, small { display: flex; align-items: center; gap: 9px }
+    header, .row { justify-content: space-between }
+    header { height: 82px }
+    h1, h2, h3, p { margin: 0 }
+    h1 { font-size: 21px }
+    h2 { font-size: 18px }
+    h3 { font-size: 17px; margin-bottom: 4px }
+    small, p { color: var(--muted); font-size: 13px }
+    svg { width: 21px; height: 21px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+    h1 svg { width: 36px; height: 36px; padding: 6px; background: var(--green); border-radius: 11px; stroke: white }
+    h1 span, legend::before {
+      font-size: 12px; font-weight: 600; color: var(--green); background: #e1f4ed;
+      padding: 3px 8px; border-radius: 6px; vertical-align: 1px;
+    }
+    h1 span { border: 1px solid #c8e7da; border-radius: 20px }
+    main { display: grid; grid-template-columns: 1.06fr 1fr; gap: 18px; min-height: min(480px, 100vh - 112px) }
+    section, form {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 18px;
+      background: white; box-shadow: 0 6px 22px #163d3208;
+    }
+    form { gap: 12px }
+    .screen {
+      position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 13px;
+      overflow: hidden; background: #123b36; color: white;
+      display: grid; place-items: center; text-align: center;
+    }
+    video { position: absolute; inset: 0; width: 100%; height: 100% }
+    audio { width: 90% }
+    .screen b { font: 600 32px Consolas, monospace; color: #baf991 }
+    button {
+      justify-content: center; padding: 0 17px; height: 40px; border: 0; border-radius: 10px;
+      background: #e4f5ee; color: var(--green); cursor: pointer; white-space: nowrap; font: inherit; font-weight: 600;
+    }
+    button:hover { background: #cef0e2 }
+    button svg { width: 16px }
+    button[type=submit] { background: var(--green); color: white; padding: 0 24px }
+    button[type=submit]:hover { background: #05634c }
+    fieldset, legend { padding: 0; margin: 0; border: 0; min-width: 0 }
+    legend { font-weight: 600; margin-bottom: 11px }
+    legend::before { content: attr(data-kind); margin-right: 9px }
+    .choices { display: flex; gap: 10px }
+    .choices label, input[type=text] {
+      flex: 1; justify-content: center; border: 1px solid var(--line); border-radius: 9px;
+      background: #fafcfb; height: 40px; cursor: pointer;
+    }
+    .choices label:hover, .choices label:has(:checked) { background: #eaf8f2; border-color: #50b391 }
+    input { margin: 0; accent-color: var(--green); width: 17px; height: 17px; cursor: pointer }
+    input[type=text] { padding: 0 12px; font: inherit; color: inherit; cursor: text }
+    :focus-visible { outline: 2px solid #189979; outline-offset: 2px }
+    .actions { border-top: 1px solid var(--line); padding-top: 17px }
+    output { color: var(--green); font-size: 14px; font-weight: 600 }
+    output:empty, output:not(:empty) + small { display: none }
+    @media (max-width: 760px) {
+      body { max-width: 540px; padding: 0 14px 16px }
+      header { height: 68px }
+      header small { display: none }
+      main { grid-template-columns: 1fr }
+      section, form { padding: 16px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+      学习助手<span>离线演示</span>
+    </h1>
+    <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg>作答内容仅在本页处理</small>
+  </header>
+  <main>
+    <section aria-labelledby="course">
+      <div class="row">
+        <h2 id="course"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>课程视频</h2>
+        <small id="chapter">第 1 章 / 共 2 章</small>
+      </div>
+      <div class="screen"><video controls playsinline preload="auto" aria-labelledby="lesson"></video></div>
+      <div class="row">
+        <div aria-live="polite">
+          <h3 id="lesson">二进制计数</h3>
+          <p id="caption">从 1 数到 8，观察进位时的变化。</p>
+        </div>
+        <button type="button" data-study-next>下一章<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+    <form autocomplete="off" aria-labelledby="quiz">
+      <div class="row">
+        <h2 id="quiz"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4H5a2 2 0 0 0-2 2v13q0 2 2 2h13q2 0 2-2v-8M9 15l1-4 9-9 3 3-9 9z"/></svg>随堂练习</h2>
+        <small>共 4 题</small>
+      </div>
+      <fieldset data-study-question>
+        <legend data-study-title data-kind="单选">十进制的 2 + 3 等于几？</legend>
+        <div class="choices">
+          <label data-study-option><input type="radio" name="sum" value="4">4</label>
+          <label data-study-option><input type="radio" name="sum" value="5">5</label>
+          <label data-study-option><input type="radio" name="sum" value="6">6</label>
+        </div>
+      </fieldset>
+      <fieldset data-study-question>
+        <legend data-study-title data-kind="多选">哪些是偶数？</legend>
+        <div class="choices">
+          <label data-study-option><input type="checkbox" name="even" value="2">2</label>
+          <label data-study-option><input type="checkbox" name="even" value="3">3</label>
+          <label data-study-option><input type="checkbox" name="even" value="4">4</label>
+        </div>
+      </fieldset>
+      <fieldset data-study-question>
+        <legend data-study-title data-kind="填空">Rust 的包管理工具叫什么？</legend>
+        <label data-study-option><input type="text" name="tool" aria-label="填空答案" placeholder="请输入答案" spellcheck="false"></label>
+      </fieldset>
+      <fieldset data-study-question>
+        <legend data-study-title data-kind="多空填空">按顺序填写一周的第一天和第二天（从周一开始）</legend>
+        <div class="choices">
+          <input type="text" name="weekday" aria-label="第1空" placeholder="第1空" spellcheck="false">
+          <input type="text" name="weekday" aria-label="第2空" placeholder="第2空" spellcheck="false">
+        </div>
+      </fieldset>
+      <div class="row actions">
+        <output data-study-receipt aria-live="polite"></output>
+        <small>每题 1 分，共 4 分</small>
+        <button type="submit" data-study-submit>提交作业</button>
+      </div>
+    </form>
+  </main>
+  <script>
+    "use strict";
+    const form = document.querySelector("form");
+    const receipt = form.querySelector("[data-study-receipt]");
+    form.addEventListener("input", () => { receipt.textContent = ""; });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const answers = new FormData(form);
+      const even = answers.getAll("even");
+      const days = answers.getAll("weekday");
+      const score = [
+        answers.get("sum") === "5",
+        even.length === 2 && even.includes("2") && even.includes("4"),
+        answers.get("tool").trim() === "Cargo",
+        days.length === 2 && days[0].trim() === "周一" && days[1].trim() === "周二"
+      ].filter(Boolean).length;
+      receipt.textContent = `提交成功 · 得分 ${score}/4`;
+    });
+
+    const duration = 8;
+    const webm = 'video/webm; codecs="vp8"';
+    const numberAt = (second, time) => second ? 2 ** Math.floor(time / 2) : Math.floor(time) + 1;
+
+    function draw(canvas, second, value) {
+      const ctx = canvas.getContext("2d");
+      const accent = second ? "#c6c1ff" : "#bdf992";
+      const bg = ctx.createLinearGradient(0, 0, 800, 600);
+      bg.addColorStop(0, second ? "#404078" : "#155b50");
+      bg.addColorStop(1, second ? "#141938" : "#092b2a");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 800, 600);
+      ctx.fillStyle = "#ffffff22";
+      for (let x = 16; x < 800; x += 32)
+        for (let y = 12; y < 600; y += 32) ctx.fillRect(x, y, 3, 3);
+      ctx.textAlign = "center";
+      for (let i = 0; i < 4; i++) {
+        const x = 160 + i * 160;
+        const weight = 8 >> i;
+        const on = value & weight;
+        ctx.fillStyle = on ? accent : "#ffffffaa";
+        ctx.font = "32px Consolas, monospace";
+        ctx.fillText(weight, x, 118);
+        ctx.beginPath();
+        ctx.roundRect(x - 68, 150, 136, 170, 24);
+        ctx.fillStyle = on ? accent : "#ffffff1c";
+        ctx.fill();
+        ctx.fillStyle = on ? "#123333" : "#f2fffc";
+        ctx.font = "bold 104px Consolas, monospace";
+        ctx.fillText(on ? "1" : "0", x, 270);
+      }
+      ctx.font = 'bold 38px "Microsoft YaHei UI", sans-serif';
+      ctx.fillStyle = "white";
+      ctx.fillText("十进制  " + value, 400, 416);
+    }
+
+    // WebM 的 EBML 元素依次存放标识、变长长度和内容。整数使用大端序。
+    function uint(n) {
+      const bytes = [];
+      do { bytes.unshift(n & 255); n >>>= 8; } while (n);
+      return Uint8Array.from(bytes);
+    }
+    function tag(id, ...parts) {
+      const body = new Blob(parts.map(p => typeof p === "number" ? uint(p) : p));
+      return new Blob([uint(id), uint(0x10000000 + body.size), body]);
+    }
+    function vp8Frame(raw, width, height) {
+      const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+      const view = new DataView(bytes.buffer);
+      if (raw.length < 12 || raw.slice(0, 4) !== "RIFF" || raw.slice(8, 12) !== "WEBP" ||
+          view.getUint32(4, true) + 8 !== raw.length) throw new Error("无效的 WebP 文件头");
+
+      // Chrome 可能先写入 VP8X 和 ICCP。奇数长度的块后有一个不计入块长度的零字节。
+      let frame;
+      for (let pos = 12; pos < raw.length;) {
+        if (pos + 8 > raw.length) throw new Error("WebP 块头不完整");
+        const kind = raw.slice(pos, pos + 4);
+        const size = view.getUint32(pos + 4, true);
+        const start = pos + 8;
+        const end = start + size;
+        pos = end + (size & 1);
+        if (pos > raw.length || (pos !== end && bytes[end] !== 0)) throw new Error("无效的 WebP 块");
+        if (kind === "VP8L" || kind === "ANIM" || kind === "ANMF") throw new Error("不支持此 WebP 编码");
+        if (kind !== "VP8 ") continue;
+        if (frame || size < 10) throw new Error("无效的 VP8 帧");
+
+        // 仅封装可见的 VP8 关键帧（版本 0–3），首分区之后还应有图像数据。
+        const flags = view.getUint32(start, true) & 0xffffff;
+        const partition = flags >>> 5;
+        if ((flags & 0x19) !== 0x10 || !partition || partition >= size - 10 ||
+            raw.slice(start + 3, start + 6) !== "\x9d\x01\x2a" ||
+            (view.getUint16(start + 6, true) & 0x3fff) !== width ||
+            (view.getUint16(start + 8, true) & 0x3fff) !== height) throw new Error("无效的 VP8 关键帧");
+        frame = bytes.subarray(start, end);
+      }
+      if (!frame) throw new Error("缺少 VP8 关键帧");
+      return frame;
+    }
+    function videoClip(second) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 600;
+      const step = second ? 2 : 1;
+      const blocks = [];
+      for (let t = 0; t < duration; t += step) {
+        draw(canvas, second, numberAt(second, t));
+        const raw = atob(canvas.toDataURL("image/webp", 0.92).split(",")[1]);
+        const frame = vp8Frame(raw, canvas.width, canvas.height);
+        const ms = t * 1000;
+        blocks.push(tag(0xa3, Uint8Array.of(0x81, ms >> 8, ms, 0x80), frame));
+      }
+      const length = new DataView(new ArrayBuffer(8));
+      length.setFloat64(0, duration * 1000);
+      const header = tag(0x1a45dfa3, tag(0x4282, "webm"), tag(0x4287, 2), tag(0x4285, 2));
+      const info = tag(0x1549a966, tag(0x2ad7b1, 1000000), tag(0x4489, length), tag(0x4d80, "demo"), tag(0x5741, "demo"));
+      const track = tag(0xae, tag(0xd7, 1), tag(0x73c5, 1), tag(0x83, 1), tag(0x86, "V_VP8"),
+        tag(0x23e383, step * 1e9), tag(0xe0, tag(0xb0, canvas.width), tag(0xba, canvas.height)));
+      const segment = tag(0x18538067, info, tag(0x1654ae6b, track), tag(0x1f43b675, tag(0xe7, 0), ...blocks));
+      return new Blob([header, segment], { type: webm });
+    }
+
+    // 单声道 16 位 PCM。每组短提示音的个数与画面中的数值一致。
+    function audioClip(second) {
+      const rate = 8000;
+      const size = duration * rate * 2;
+      const wav = new DataView(new ArrayBuffer(44 + size));
+      const write = (offset, text) => new Uint8Array(wav.buffer, offset, text.length).set(new TextEncoder().encode(text));
+      write(0, "RIFF");
+      wav.setUint32(4, 36 + size, true);
+      write(8, "WAVEfmt ");
+      wav.setUint32(16, 16, true);
+      wav.setUint16(20, 1, true);
+      wav.setUint16(22, 1, true);
+      wav.setUint32(24, rate, true);
+      wav.setUint32(28, rate * 2, true);
+      wav.setUint16(32, 2, true);
+      wav.setUint16(34, 16, true);
+      write(36, "data");
+      wav.setUint32(40, size, true);
+      for (let s = 0; s < duration; s++) {
+        for (let n = 0; n < numberAt(second, s); n++) {
+          const start = s * rate + n * rate / 8;
+          for (let i = 0; i < 640; i++) {
+            const sample = 5500 * Math.sin(Math.PI * i / 640) * Math.sin(2 * Math.PI * 600 * i / rate);
+            wav.setInt16(44 + 2 * (start + i), sample, true);
+          }
+        }
+      }
+      return new Blob([wav], { type: "audio/wav" });
+    }
+
+    let media = document.querySelector("video");
+    let source;
+    function loadChapter(second, audioOnly = false) {
+      const speed = media.playbackRate;
+      let clip;
+      if (!audioOnly && media.tagName === "VIDEO" && media.canPlayType(webm)) {
+        try { clip = videoClip(second); } catch { /* 编码不可用时使用本地音频 */ }
+      }
+      if (clip) {
+        media.onerror = () => loadChapter(second, true);
+      } else {
+        media.onerror = null;
+        media.pause();
+        const value = document.createElement("b");
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.setAttribute("aria-labelledby", "lesson");
+        audio.ontimeupdate = () => {
+          const n = numberAt(second, Math.min(audio.currentTime, duration - 1));
+          value.textContent = n.toString(2).padStart(4, "0") + "₂ = " + n;
+        };
+        audio.ontimeupdate();
+        document.querySelector(".screen").replaceChildren("音频模式 · 数一数每组提示音", value, audio);
+        media = audio;
+        clip = audioClip(second);
+      }
+      if (source) URL.revokeObjectURL(source);
+      source = URL.createObjectURL(clip);
+      media.defaultPlaybackRate = speed;
+      media.src = source;
+      media.playbackRate = speed;
+      if (second) media.play().catch(() => { /* WebView 要求手势时保留原生播放控件 */ });
+    }
+    const next = document.querySelector("[data-study-next]");
+    next.addEventListener("click", () => {
+      next.remove();
+      document.querySelector("#chapter").textContent = "第 2 章 / 共 2 章";
+      document.querySelector("#lesson").textContent = "二进制左移";
+      document.querySelector("#caption").textContent = "每两秒左移一位，数值随之翻倍。";
+      loadChapter(true);
+    }, { once: true });
+    loadChapter(false);
+  </script>
+</body>
+</html>

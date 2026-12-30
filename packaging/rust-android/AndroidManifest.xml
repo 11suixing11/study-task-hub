@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.studytaskhub.rust" android:versionCode="800" android:versionName="0.8.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <application android:label="学习任务中心 · Rust" android:icon="@drawable/icon"
+        android:theme="@style/Hub" android:allowBackup="false" android:fullBackupContent="false"
+        android:usesCleartextTraffic="false" android:extractNativeLibs="false" android:hasCode="true">
+        <activity android:name=".HubActivity" android:exported="true"
+            android:process=":dashboard" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|locale|layoutDirection|fontScale|colorMode"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="android.app.lib_name" android:value="study_task_android" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

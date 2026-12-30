@@ -2,8 +2,11 @@
 
 **把分散在学习通、雨课堂和其他课程平台上的作业、考试放进一张本地清单。** 按截止时间看待办，点开任务回到官网完成。读取失败和确实没有作业会分开显示。
 
+已发布 [Rust 0.8.0 三端开发预览](https://github.com/11suixing11/study-task-hub/releases/tag/v0.8.0-rust)：Windows、Linux、Android 共享 Rust 界面、存储、同步和学习助手。源码位于 `rust/`，安装包见发布页；[使用说明](docs/releases/rust-0.8.0/README.md)、[迁移说明](docs/releases/rust-0.8.0/MIGRATION.md)和[验收记录](docs/releases/rust-0.8.0/verification.json)列出系统要求、本地验证及未测范围。旧版下载继续保留。
+
 ## 选择下载版本
 
+- **[Rust 0.8.0 三端开发预览](https://github.com/11suixing11/study-task-hub/releases/tag/v0.8.0-rust)** · 提供 Windows 便携 ZIP、Linux 压缩包和 Android APK。Android 使用测试签名；真实官网登录、提交、模型服务和真机验证范围见发布说明。
 - **[Windows 和 Android 1.1.2](https://github.com/11suixing11/study-task-hub/releases/tag/v1.1.2)** · 双端发布版，提供 Windows 安装程序、便携 ZIP 和 Android APK。需要手机安装包就选这一版。
 - **[Windows 1.1.9 测试版](https://github.com/11suixing11/study-task-hub/releases/tag/v1.1.9-windows)** · 改进平台连接和同步提示。想单独试用，可以完整解压便携 ZIP，运行 `启动独立测试.cmd`，使用独立数据目录。安装版升级流程和真实账号登录仍待实机验收。
 - **[Ubuntu 开发预览](docs/Ubuntu安装与使用.md)** · 供开发者从源码运行，安装与验证范围见说明。

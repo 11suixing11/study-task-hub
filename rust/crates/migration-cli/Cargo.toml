@@ -1,0 +1,20 @@
+[package]
+name = "study-task-migration-cli"
+version = "0.8.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "study-task-migrate"
+path = "src/main.rs"
+
+[dependencies]
+ctrlc = "3.4"
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+study-task-store.workspace = true
+thiserror.workspace = true
+tempfile = "3"
+same-file = "1"

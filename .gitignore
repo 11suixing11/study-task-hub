@@ -5,6 +5,7 @@
 artifacts/
 **/bin/
 **/obj/
+rust/target/
 *.user
 *.suo
 **/node_modules/

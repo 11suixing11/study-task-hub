@@ -1,0 +1,176 @@
+{
+  "version": "0.5.1-preview",
+  "built": "2026-12-28",
+  "build_timezone": "+08:00",
+  "target": "x86_64-pc-windows-gnu",
+  "rustc": "1.100.1",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.5.1",
+  "files": [
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 39832333,
+      "sha256": "1B1525C17049C535A8CEE85D00F37628D94F87360AAF3F6A6D168B92924036C2"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    },
+    {
+      "file": "使用说明.txt",
+      "bytes": 4615,
+      "sha256": "3E41455C06AC7DEBBAEA3538E7360AADFF9D9BA4A7A2E272C42760161E443D60"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 1400453,
+      "sha256": "B2CFF4B6C9A311EC2DACECC71878D2D83E4711D56E8477D763E78A7DAADE2C60"
+    },
+    {
+      "file": "empty.png",
+      "bytes": 1895060,
+      "sha256": "2CD884D4378338F510D525389E140AC6E075BD7E759DAFFE5A64D4B4B66DE68C"
+    },
+    {
+      "file": "inbox.png",
+      "bytes": 1087276,
+      "sha256": "BBFA12E87C284318D42EFF596FF78A2FA4B608DD8F0BD43D4CFB80D5E7A937F5"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 569,
+      "sha256": "99032930837C46DED40C5620003FE10CFEED3A6D70A55D526482399D1BE84A47"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.5.1-preview-win64.zip",
+    "bytes": 17549127,
+    "sha256": "E1D21F323613114C7F243A2859ADEAEC3922785E51EA7491A724784A00F7AD55"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets --locked --offline -D warnings",
+    "build": "release --workspace --locked --offline",
+    "tests": {
+      "disappearance": 9,
+      "freshness": 7,
+      "app_notification_privacy": 2,
+      "pta": 9,
+      "rebase": 10,
+      "retry": 4,
+      "desktop": 79,
+      "priority_history": 6,
+      "rules": 6,
+      "search": 4,
+      "bulk": 11,
+      "course_health": 4,
+      "inbox": 2,
+      "migration": 8,
+      "store_notification_privacy": 3,
+      "presets": 7,
+      "preview_upgrade": 1,
+      "quiet_hours": 5,
+      "repository": 4,
+      "timeline": 9
+    },
+    "automated_passed": 190,
+    "separate_windows_shell_smoke": "Shell_NotifyIconW accepted",
+    "preview_script_tests": 11,
+    "webview2": "Temporary profile, loopback HTTP 200/429/401/403, profile clearing, fragmented and bounded requests",
+    "gpu_preview": {
+      "modes": [
+        "preview",
+        "inbox",
+        "empty"
+      ],
+      "logical_sizes": [
+        "1210x760",
+        "1020x645"
+      ],
+      "scale": "150%",
+      "pixels": [
+        "1815x1140",
+        "1530x968"
+      ],
+      "data": "in-memory fixtures only"
+    },
+    "unpacked_sha256": true,
+    "unpacked_files_verified": 8,
+    "sha256sums_entries": 7,
+    "zip_crc": true,
+    "unpacked_tree_unchanged_after_exit": true,
+    "release_demo_memory_only": true,
+    "isolated_starts": 2,
+    "sqlite_integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "restart_marker": true,
+    "no_automatic_profile_creation": true,
+    "sqlite_schema": "STHR v1",
+    "regressions": [
+      "Stale and inverted deadlines, manual overrides, unknown status",
+      "Missing tasks, partial reads and reappearance",
+      "Concurrent edit conflicts and manual priority without dates",
+      "Batch changes, undo, deletion, selection and retry coverage",
+      "Timeline retention and preview database upgrade",
+      "Saved filters, local calendar dates, cross-midnight quiet hours"
+    ],
+    "webview2_local_import": {
+      "requests": 12,
+      "probe": 4,
+      "sync": 7,
+      "expired_login": 1,
+      "transport": "localhost only with synthetic responses",
+      "account_sign_in": false,
+      "checks": [
+        "GET request paths and order",
+        "One task imported, login expiry preserved local data",
+        "SQLite reopen, course, status and personal deadline with UTC conversion",
+        "Windows DPAPI round-trip of a newly generated synthetic task link, no external navigation"
+      ]
+    },
+    "notification_privacy": [
+      "Atomic quiet hours and title settings, error recovery and rollback",
+      "Malformed stored preference hides title",
+      "Single and merged callback text, backoff and lease expiry"
+    ],
+    "sync_diagnostics": [
+      "Preview matches egui clipboard command, no automatic copy",
+      "Whitelisted categories, unknown fields excluded, snapshot stable across refresh",
+      "Global failure, selection without history, retry and merged coverage"
+    ],
+    "repeated_on_integration_copy": {
+      "suites": [
+        "browser",
+        "inbox",
+        "quiet"
+      ],
+      "tests_per_run": 23,
+      "runs": 5
+    },
+    "dialog_screenshots": {
+      "views": [
+        "diagnostics",
+        "privacy"
+      ],
+      "logical_sizes": [
+        "1210x760",
+        "1020x645"
+      ],
+      "method": "Native eframe test harness, synthetic pointer clicks, in-memory data"
+    }
+  },
+  "unverified": [
+    "Live PTA sign-in, renewal and navigation to a real assignment",
+    "Visible Windows notification banner",
+    "Production data and legacy encrypted links",
+    "Android and Linux Rust clients",
+    "Automatic imports other than PTA"
+  ]
+}

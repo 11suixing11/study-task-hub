@@ -1,0 +1,157 @@
+{
+  "version": "0.8.0",
+  "bundles": {
+    "windows-x64": {
+      "files": [
+        {
+          "name": "MIGRATION.md",
+          "bytes": 2223,
+          "sha256": "f2cea7a366e79e4d4c4da1a850aaf1d81600eff1894ad4b28a3641cc0d438a79"
+        },
+        {
+          "name": "OFL.txt",
+          "bytes": 4388,
+          "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2702,
+          "sha256": "f9b8b65cef453f3390626cee101255a5e1c8ccb1da48f807f4ff22caf8fb2182"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 664,
+          "sha256": "2e5f0ba2772e3ded996ddf36e57298531e2bfae872d67c990e07dc5c155d0fdf"
+        },
+        {
+          "name": "study-task-migrate.exe",
+          "bytes": 5263587,
+          "sha256": "eeade07ee5a6632a6b5123768213760e7726dfbcb18b96198ebed21cfc269593"
+        },
+        {
+          "name": "StudyTaskHub-Rust.exe",
+          "bytes": 53118617,
+          "sha256": "3df867a133fd672f4168b6066e33b582c516600d7985eeeac91b8fdfb0071a01"
+        },
+        {
+          "name": "THIRD_PARTY_NOTICES.txt",
+          "bytes": 5910032,
+          "sha256": "8a7959b6a8bc10d3b674145f928337935f72a4898b45f407fbd2a4d8fe123e00"
+        },
+        {
+          "name": "WebView2Loader.dll",
+          "bytes": 160880,
+          "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+        },
+        {
+          "name": "演示模式.cmd",
+          "bytes": 72,
+          "sha256": "04063ab95a26a174ee5acbca77f7648eca3982097bd4806ab98125e1e75af4e7"
+        }
+      ],
+      "archive": {
+        "name": "StudyTaskHub-Rust-0.8.0-windows-x64.zip",
+        "bytes": 23851480,
+        "sha256": "04c7feb350a8d8a9e14d05003e2ca29e64c752aaf2cc4c30ec0b6dcbc90e55f1"
+      }
+    },
+    "linux-x64": {
+      "files": [
+        {
+          "name": "icon.png",
+          "bytes": 26758,
+          "sha256": "cbb7f53b63d1e191f18c410d9b4062cd5611cd89e4c7c18b67decd526f2d9e18"
+        },
+        {
+          "name": "install.sh",
+          "bytes": 999,
+          "sha256": "bb03d8e744928bebed6bef66e5f768512ea077de6ee23e63b802df94e4d80252"
+        },
+        {
+          "name": "MIGRATION.md",
+          "bytes": 2223,
+          "sha256": "f2cea7a366e79e4d4c4da1a850aaf1d81600eff1894ad4b28a3641cc0d438a79"
+        },
+        {
+          "name": "OFL.txt",
+          "bytes": 4388,
+          "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2702,
+          "sha256": "f9b8b65cef453f3390626cee101255a5e1c8ccb1da48f807f4ff22caf8fb2182"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 727,
+          "sha256": "03b8f53adf9d526ecd1791514bf4b21f2cc84eaade0d2aee7921cc791665b14a"
+        },
+        {
+          "name": "study-task-desktop",
+          "bytes": 47691272,
+          "sha256": "c3537090ede07174741259aa8ed03bfb28176f3e7b8b589efcca95a8833d0c62"
+        },
+        {
+          "name": "study-task-migrate",
+          "bytes": 3120040,
+          "sha256": "6f8d9c2086da407b243d1270237d55d1671a904f43f4af8a02011c5d39d30788"
+        },
+        {
+          "name": "study-webview-linux",
+          "bytes": 3544472,
+          "sha256": "d110e1a0d0122d90a0f873bfede1d1ab37bfd65172c62c480c5a1377471ce73c"
+        },
+        {
+          "name": "THIRD_PARTY_NOTICES.txt",
+          "bytes": 5910032,
+          "sha256": "8a7959b6a8bc10d3b674145f928337935f72a4898b45f407fbd2a4d8fe123e00"
+        }
+      ],
+      "archive": {
+        "name": "StudyTaskHub-Rust-0.8.0-linux-x64.tar.gz",
+        "bytes": 23164539,
+        "sha256": "8dcfc419390a686dac504742fdab4195a6bb8460662848b9b1698ea79a111b20"
+      }
+    },
+    "android": {
+      "files": [
+        {
+          "name": "MIGRATION.md",
+          "bytes": 2223,
+          "sha256": "f2cea7a366e79e4d4c4da1a850aaf1d81600eff1894ad4b28a3641cc0d438a79"
+        },
+        {
+          "name": "OFL.txt",
+          "bytes": 4388,
+          "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2702,
+          "sha256": "f9b8b65cef453f3390626cee101255a5e1c8ccb1da48f807f4ff22caf8fb2182"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 407,
+          "sha256": "25301c0e2381c2c40f3e9432013f2ffca7e08fa67665d0df6acb83d371db4344"
+        },
+        {
+          "name": "StudyTaskHub-Rust.apk",
+          "bytes": 69350012,
+          "sha256": "860b10022a90c50b4c3e00e21aa4496868e1aeaf8782085c226330c1b440f169"
+        },
+        {
+          "name": "THIRD_PARTY_NOTICES.txt",
+          "bytes": 5910032,
+          "sha256": "8a7959b6a8bc10d3b674145f928337935f72a4898b45f407fbd2a4d8fe123e00"
+        }
+      ],
+      "archive": {
+        "name": "StudyTaskHub-Rust-0.8.0-android.zip",
+        "bytes": 35226535,
+        "sha256": "059e2a9fc0ab47b8a2978cda0662444126f21541ad0b46dcdf23d024371de57c"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/task-store",
+    "crates/task-domain",
+    "crates/desktop",
+    "crates/app-service",
+    "crates/migration-cli",
+    "crates/webview-linux",
+    "crates/android",
+    "crates/android/bridge",
+]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+rusqlite = { version = "0.38", features = ["bundled"] }
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+study-task-domain = { path = "crates/task-domain" }
+study-task-store = { path = "crates/task-store" }
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }

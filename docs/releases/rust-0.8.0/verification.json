@@ -1,0 +1,149 @@
+{
+  "version": "0.8.0",
+  "release_tag": "v0.8.0-rust",
+  "channel": "prerelease",
+  "verified_on": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "checks_run_for_this_publication": {
+    "fmt": {
+      "command": "pwsh -NoProfile -File scripts/rust.ps1 fmt --all -- --check",
+      "exit_code": 0
+    },
+    "clippy": {
+      "command": "pwsh -NoProfile -File scripts/rust.ps1 clippy --workspace --all-targets --locked --offline -- -D warnings",
+      "exit_code": 0
+    },
+    "windows_tests": {
+      "command": "pwsh -NoProfile -File scripts/rust.ps1 test --workspace --all-targets --locked --offline -- --test-threads=1",
+      "exit_code": 0,
+      "passed": 396,
+      "failed": 0,
+      "ignored": 2,
+      "ignored_cases": [
+        "test portals::worker::tests::linked_parent_is_rejected_before_creating_the_profile ... ignored, 需要系统允许创建目录符号链接",
+        "test tests::shell_smoke ... ignored, manual local Windows shell smoke"
+      ]
+    },
+    "windows_release_build": {
+      "command": "pwsh -NoProfile -File scripts/rust.ps1 build --release --workspace --locked --offline",
+      "exit_code": 0,
+      "packaged_files_match_build": {
+        "StudyTaskHub-Rust.exe": true,
+        "study-task-migrate.exe": true,
+        "WebView2Loader.dll": true
+      }
+    },
+    "python_packaging_tests": {
+      "command": "python -B -m unittest discover -s scripts/tests -v",
+      "passed": 11,
+      "failed": 0
+    },
+    "release_files": {
+      "manifest": "manifest.json",
+      "payload_files_verified": 25,
+      "archives_verified": 3,
+      "archive_contents_verified": true,
+      "sha256sums_verified": true,
+      "bundles": {
+        "windows-x64": {
+          "payload_files": 9,
+          "archive_readback": true,
+          "sha256": "04c7feb350a8d8a9e14d05003e2ca29e64c752aaf2cc4c30ec0b6dcbc90e55f1"
+        },
+        "linux-x64": {
+          "payload_files": 10,
+          "archive_readback": true,
+          "sha256": "8dcfc419390a686dac504742fdab4195a6bb8460662848b9b1698ea79a111b20"
+        },
+        "android": {
+          "payload_files": 6,
+          "archive_readback": true,
+          "sha256": "059e2a9fc0ab47b8a2978cda0662444126f21541ad0b46dcdf23d024371de57c"
+        }
+      }
+    },
+    "source_assets": {
+      "literal_include_resources_present": 17
+    }
+  },
+  "prior_local_validation": {
+    "note": "以下结果从既有本地验收记录复核，本次 GitHub 发布未重新运行 Linux 和 Android 环境。",
+    "linux_desktop": {
+      "desktop_passed": 193,
+      "desktop_failed": [],
+      "process_isolated": true,
+      "explicitly_included_ignored": true
+    },
+    "linux_package": {
+      "archive_files_verified": 10,
+      "runs": [
+        {
+          "mode": "--demo",
+          "window": true,
+          "exit_code": 0
+        },
+        {
+          "mode": "--data-dir",
+          "window": true,
+          "exit_code": 0
+        },
+        {
+          "mode": "--data-dir",
+          "window": true,
+          "exit_code": 0
+        }
+      ],
+      "ok": true,
+      "installed": true,
+      "persistent": true,
+      "payload_unchanged": true
+    },
+    "android_bridge": {
+      "write": 8,
+      "verify": 10,
+      "purge": 4
+    },
+    "offline_study_pages": {
+      "specs": {
+        "act": 76,
+        "blanks": 226,
+        "media": 34,
+        "platforms": 40,
+        "profiles": 4,
+        "scan": 124
+      },
+      "demo": {
+        "score": "4/4",
+        "duplicate_blocked": true,
+        "paused": true,
+        "rate": 2,
+        "media": [
+          "playing",
+          "next",
+          "playing",
+          "ended"
+        ]
+      },
+      "http_requests": 0
+    },
+    "offline_portal_pages": {
+      "specs": 16,
+      "tests": 16,
+      "checks": 565,
+      "ok": true
+    },
+    "source_records": "本地忽略目录 rust/target/rewrite-20261229/；原始环境日志不随源码上传。"
+  },
+  "distribution": {
+    "windows": "unsigned portable ZIP; requires WebView2",
+    "linux": "x64 tar.gz; see README for native dependencies",
+    "android": "arm64-v8a + x86_64 APK, API28+, local test signing key"
+  },
+  "not_verified": [
+    "真实平台官方账号登录、课程完整性、页面适配和实际提交回执",
+    "真实远程模型的认证、回答质量和服务兼容性",
+    "Android 真机及 Linux Wayland 图形会话",
+    "正式旧版任务库及既有登录环境的迁移和稳定替换"
+  ],
+  "data_boundary": "本轮测试只用独立临时目录与合成数据；未使用正式 .local/data/tasks.db 或现有登录环境。"
+}

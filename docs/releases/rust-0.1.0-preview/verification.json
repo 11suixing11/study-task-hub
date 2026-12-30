@@ -1,0 +1,57 @@
+{
+  "version": "0.1.0-preview",
+  "built": "2026-12-27",
+  "target": "x86_64-pc-windows-gnu",
+  "rustc": "1.100.1",
+  "channel": "local-development",
+  "signed": false,
+  "files": [
+    {
+      "file": "使用说明.txt",
+      "bytes": 801,
+      "sha256": "4ED6CBF412A6D571F5E68FB7B789B6E8A803EE0E864EAEEBE05B21217ABC5B41"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 417665,
+      "sha256": "7BB943AD96F52821A0111D320DF6CF9AC63EF39E1DDE6ABE566E0351562F8AF6"
+    },
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 35876272,
+      "sha256": "D0C4A52F2760BA9B0E692140D18EDBA1EC6D09277C009444EC255E4082B84147"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.1.0-preview-win64.zip",
+    "bytes": 12596619,
+    "sha256": "9BAF55F14D14076720A7CA204A0A6726C7D4B0DF22F145966E527B3040D6C9DC"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets -D warnings",
+    "tests": {
+      "domain": 6,
+      "migration": 8,
+      "repository": 2,
+      "desktop": 3
+    },
+    "synthetic_masks": 512,
+    "gpu_preview": true,
+    "release_demo_memory_only": true,
+    "release_isolated_starts": 2,
+    "sqlite_integrity_check": "ok"
+  },
+  "unverified": [
+    "real account and legacy database",
+    "legacy decryption",
+    "system notification delivery",
+    "platform sync and navigation",
+    "Android and Linux"
+  ]
+}

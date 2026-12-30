@@ -1,0 +1,212 @@
+{
+  "version": "0.7.0-preview",
+  "built": "2026-12-28",
+  "build_timezone": "+08:00",
+  "target": "x86_64-pc-windows-gnu",
+  "rustc": "1.100.1",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.7.0",
+  "files": [
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 42504020,
+      "sha256": "F6339DCE936D11B17BCA00FF5798508078D31D6EE6472C33AE94893E690A7246"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    },
+    {
+      "file": "使用说明.txt",
+      "bytes": 3875,
+      "sha256": "98FFADCDB6B2B319B4B526031620C4E29C7952F4B59E2D77DA856C41BC7ED350"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 1399945,
+      "sha256": "3120A6B5DF92D444661C00000D52ADA6E0D6E8ED33A33C7E2FCDFD0BB452E908"
+    },
+    {
+      "file": "empty.png",
+      "bytes": 1908852,
+      "sha256": "C8711EA6B6A028276D237F4F016978BE76A9ABF4DCAADC36538A4075349826CA"
+    },
+    {
+      "file": "inbox.png",
+      "bytes": 1086991,
+      "sha256": "08274E3701C13171EC7AC8E7CC7D6472622FAA84B5D54C3474AA9E0F9CBCA529"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 569,
+      "sha256": "E712E5E448BBD4F8823803CCB2775D32218CC610853F791E821DCCA0359316F4"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.7.0-preview-win64.zip",
+    "bytes": 18568163,
+    "sha256": "A7B1F85F46CFFD63E6B4B2DEBF6072C7CB547D3F40D084B78501BD92FD5643AC"
+  },
+  "checks": {
+    "fmt": "--all --check",
+    "clippy": "--workspace --all-targets --locked --offline -- -D warnings",
+    "build": "--release --workspace --locked --offline",
+    "tests": "--workspace --all-targets --locked --offline",
+    "automated_passed": 369,
+    "failed": 0,
+    "ignored": 2,
+    "ignored_cases": [
+      "local Windows shell notification",
+      "directory symlink permission test"
+    ],
+    "model_protocols_mocked": [
+      "OpenAI Chat Completions",
+      "OpenAI Responses",
+      "Anthropic Messages",
+      "Gemini generateContent",
+      "Ollama Chat",
+      "Ollama Generate",
+      "DashScope text generation",
+      "Azure OpenAI Chat v1",
+      "Cohere Chat v2",
+      "LM Studio Chat v1"
+    ],
+    "model_webview": {
+      "fixture": "built-in HTML, loopback HTTP",
+      "local": 2,
+      "model": 2,
+      "explicit_submit": true,
+      "fixture_receipt": true,
+      "stored_model_answers": 0
+    },
+    "offline_study_pages": {
+      "specs": {
+        "act": 76,
+        "blanks": 226,
+        "media": 28,
+        "platforms": 40,
+        "profiles": 4,
+        "scan": 124
+      },
+      "demo": {
+        "score": "4/4",
+        "duplicate_blocked": true,
+        "paused": true,
+        "rate": 2,
+        "media": [
+          "playing",
+          "next",
+          "playing",
+          "ended"
+        ]
+      },
+      "http_requests": 0
+    },
+    "offline_portals": {
+      "specs": 16,
+      "tests": 16,
+      "checks": 565,
+      "ok": true
+    },
+    "package_harness_passed": 11,
+    "zip_startup": {
+      "ok": true,
+      "stage": "完成",
+      "runs": [
+        {
+          "mode": "演示启动",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": null
+        },
+        {
+          "mode": "普通首启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        },
+        {
+          "mode": "普通复启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        }
+      ],
+      "persistent": true
+    },
+    "installed_startup": {
+      "ok": true,
+      "stage": "完成",
+      "runs": [
+        {
+          "mode": "演示启动",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": null
+        },
+        {
+          "mode": "普通首启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        },
+        {
+          "mode": "普通复启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        }
+      ],
+      "persistent": true
+    },
+    "hashes_after_startup": "matched all eight files in both directories",
+    "desktop_shortcut_target_verified": true
+  },
+  "not_tested": [
+    "real provider keys and live model quality",
+    "official login and account sync",
+    "actual course submissions and official receipts",
+    "real platform media playback"
+  ]
+}

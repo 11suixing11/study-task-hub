@@ -1,0 +1,135 @@
+{
+  "version": "0.5.0-preview",
+  "built": "2026-12-28",
+  "build_timezone": "+08:00",
+  "target": "x86_64-pc-windows-gnu",
+  "rustc": "1.100.1",
+  "channel": "local-development",
+  "signed": false,
+  "directory": "artifacts/rust-preview-0.5.0",
+  "files": [
+    {
+      "file": "StudyTaskHub-Rust.exe",
+      "bytes": 39804589,
+      "sha256": "2ADF39930729836A8866ADE45B386E152BC83B3E20CF4C878BBFF6DE415E9F57"
+    },
+    {
+      "file": "WebView2Loader.dll",
+      "bytes": 160880,
+      "sha256": "86545B66CDB0603BC26B626FB9AD610CB6E71F28D468F5EA66DF23B03DDA96D5"
+    },
+    {
+      "file": "使用说明.txt",
+      "bytes": 3930,
+      "sha256": "620BB02A30140603B3A710FEF95AC85CC7F182DCDE2BBCEADAB7B95693E76F4B"
+    },
+    {
+      "file": "演示模式.cmd",
+      "bytes": 56,
+      "sha256": "6E98985251BDA0A4C4B4E0E8D489F49362CFC036A2009F299A0905396F8CA866"
+    },
+    {
+      "file": "preview.png",
+      "bytes": 1399714,
+      "sha256": "18B91BBF65892A9DAA323363F92157875B065FED7BD222B423559A7FE9038234"
+    },
+    {
+      "file": "empty.png",
+      "bytes": 1895060,
+      "sha256": "2CD884D4378338F510D525389E140AC6E075BD7E759DAFFE5A64D4B4B66DE68C"
+    },
+    {
+      "file": "inbox.png",
+      "bytes": 1085359,
+      "sha256": "FC86FCA8F63FB269D51161FEE38D38B467E166F40A19C3A59FE755B3C24A8826"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 569,
+      "sha256": "4C57BBEFB8D082B9434C84F1AB4D5D3C059C74CB7E17A064D3CAFB8EC335C106"
+    }
+  ],
+  "archive": {
+    "file": "artifacts/StudyTaskHub-Rust-0.5.0-preview-win64.zip",
+    "bytes": 17534779,
+    "sha256": "00CB8CF7152B518CC0248966C419B2D1B1BB86FC68268A6D7122C0EA2DFBB616"
+  },
+  "checks": {
+    "fmt": true,
+    "clippy": "workspace all-targets --locked --offline -D warnings",
+    "build": "release --workspace --locked --offline",
+    "tests": {
+      "disappearance": 9,
+      "freshness": 7,
+      "pta": 9,
+      "rebase": 10,
+      "retry": 4,
+      "desktop": 71,
+      "priority_history": 6,
+      "rules": 6,
+      "search": 4,
+      "bulk": 11,
+      "course_health": 4,
+      "inbox": 2,
+      "migration": 8,
+      "presets": 7,
+      "preview_upgrade": 1,
+      "quiet_hours": 5,
+      "repository": 4,
+      "timeline": 9
+    },
+    "automated_passed": 177,
+    "separate_windows_shell_smoke": "Shell_NotifyIconW accepted",
+    "preview_script_tests": 11,
+    "webview2": "Temporary profile, loopback HTTP 200/429/401/403, profile clearing, fragmented and bounded requests",
+    "gpu_preview": {
+      "modes": [
+        "preview",
+        "inbox",
+        "empty"
+      ],
+      "logical_sizes": [
+        "1210x760",
+        "1020x645"
+      ],
+      "scale": "150%",
+      "pixels": [
+        "1815x1140",
+        "1530x968"
+      ],
+      "data": "in-memory fixtures only"
+    },
+    "unpacked_sha256": true,
+    "unpacked_files_verified": 8,
+    "sha256sums_entries": 7,
+    "zip_crc": true,
+    "unpacked_tree_unchanged_after_exit": true,
+    "release_demo_memory_only": true,
+    "isolated_starts": 2,
+    "sqlite_integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "restart_marker": true,
+    "no_automatic_profile_creation": true,
+    "sqlite_schema": "STHR v1",
+    "regressions": [
+      "Stale and inverted deadlines, manual overrides, unknown status",
+      "Missing tasks, partial reads and reappearance",
+      "Concurrent edit conflicts and manual priority without dates",
+      "Batch changes, undo, deletion, selection and retry coverage",
+      "Timeline retention and preview database upgrade",
+      "Saved filters, local calendar dates, cross-midnight quiet hours"
+    ],
+    "repeated_on_integration_copy": {
+      "webview2": 6,
+      "timeline_pair": 15,
+      "preset_scroll": 5
+    }
+  },
+  "unverified": [
+    "Live PTA sign-in, renewal and navigation to a real assignment",
+    "Visible Windows notification banner",
+    "Production data and legacy encrypted links",
+    "Android and Linux Rust clients",
+    "Automatic imports other than PTA"
+  ]
+}

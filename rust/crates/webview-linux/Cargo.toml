@@ -1,0 +1,40 @@
+[package]
+name = "study-webview-linux"
+version = "0.8.0"
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+publish = false
+
+[features]
+# The desktop enables this feature only in Linux dependency resolution.
+gtk-helper = []
+
+[[bin]]
+name = "study-webview-linux"
+path = "src/main.rs"
+required-features = ["gtk-helper"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+study-task-app = { path = "../app-service" }
+study-task-domain.workspace = true
+gtk = "0.18"
+glib = "0.18"
+gio = "0.18"
+libc = "0.2"
+webkit2gtk = { version = "2.0.2", features = ["v2_40"] }
+javascriptcore-rs = "1.1"
+
+[dev-dependencies]
+url = "2"
+study-task-store = { path = "../task-store" }
+tempfile = "3"
+
+[[test]]
+name = "loopback"
+required-features = ["gtk-helper"]
+harness = false
