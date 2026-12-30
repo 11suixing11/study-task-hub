@@ -6,7 +6,7 @@
 
 ## 选择下载版本
 
-- **[Rust 0.8.0 三端开发预览](https://github.com/11suixing11/study-task-hub/releases/tag/v0.8.0-rust)** · 提供 Windows 便携 ZIP、Linux 压缩包和 Android APK。Android 使用测试签名；真实官网登录、提交、模型服务和真机验证范围见发布说明。
+- **Rust 0.8.0 三端开发预览** · [Windows 安装 EXE](https://github.com/11suixing11/study-task-hub/releases/download/v0.8.0-rust/StudyTaskHub-Rust-0.8.0-windows-x64-setup.exe)、[Android APK](https://github.com/11suixing11/study-task-hub/releases/download/v0.8.0-rust/StudyTaskHub-Rust-0.8.0.apk)、[便携包与 Linux 下载](https://github.com/11suixing11/study-task-hub/releases/tag/v0.8.0-rust)。[安装说明](docs/releases/rust-0.8.0/WINDOWS-INSTALLER.md)列出系统要求；Android 使用测试签名，真实平台和真机验证范围见发布说明。
 - **[Windows 和 Android 1.1.2](https://github.com/11suixing11/study-task-hub/releases/tag/v1.1.2)** · 双端发布版，提供 Windows 安装程序、便携 ZIP 和 Android APK。需要手机安装包就选这一版。
 - **[Windows 1.1.9 测试版](https://github.com/11suixing11/study-task-hub/releases/tag/v1.1.9-windows)** · 改进平台连接和同步提示。想单独试用，可以完整解压便携 ZIP，运行 `启动独立测试.cmd`，使用独立数据目录。安装版升级流程和真实账号登录仍待实机验收。
 - **[Ubuntu 开发预览](docs/Ubuntu安装与使用.md)** · 供开发者从源码运行，安装与验证范围见说明。

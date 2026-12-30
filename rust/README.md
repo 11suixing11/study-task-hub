@@ -8,6 +8,8 @@ Windows 使用下面的 scripts/rust.ps1 命令。Linux 安装 GTK3 / WebKitGTK 
 
 三端发布使用 scripts/package-rust-release.py，显式指定 --windows-build、--linux-build、--android-apk、--notices 和全新的 --output 目录。脚本生成逐文件清单并回读三个归档。迁移 CLI 的只读源库、独立目标与恢复说明见 [MIGRATION.md](../docs/releases/rust-0.8.0/MIGRATION.md)，不自动迁移正式任务库。
 
+Windows 安装 EXE 使用 `pwsh -File scripts/build-rust-installer.ps1` 从已校验的 Windows 发布目录生成，包含 WebView2 安装引导程序。Inno Setup、签名校验和隔离安装参数见[安装包构建说明](../docs/releases/rust-0.8.0/WINDOWS-INSTALLER.md#开发者构建)。
+
 Linux 完整回归在图形测试会话中运行 dbus-run-session -- xvfb-run -a python3 scripts/test-rust-linux.py。该脚本逐进程运行桌面夹具，并显式执行需要 WebKit 和私有 D-Bus 的忽略用例。安全存储的 Local 在生产中始终只绑定一个数据库；同一 libtest 进程连续打开多个不同临时库会按约定拒绝，不能用放宽该限制使测试通过。
 
 ## 0.7.0 题库优先与 AI 补题

@@ -1,0 +1,79 @@
+{
+  "version": "0.8.0",
+  "release_tag": "v0.8.0-rust",
+  "verified_on": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "application_source_commit": "b9a999bd2e14a33fd19a02b76f0d5f795b2377be",
+  "installer": {
+    "version": "0.8.0",
+    "file": "StudyTaskHub-Rust-0.8.0-windows-x64-setup.exe",
+    "bytes": 20418293,
+    "sha256": "3f93de68882333cd1f8a90e49a4692555ee259ea884fa1a18df99c06b2a3ab28",
+    "payload_files": 9,
+    "payload_manifest_sha256": "f9482561ad3aedb5ccb5b1cf9277156903368f8a588097c0b7a03494ec2374df",
+    "compiler_version": "Inno Setup 6.7.4",
+    "webview_bootstrapper_sha256": "63e5bf691a7ef836950a28ab98dca63a0572bdadabe15a69588e61cf7f1812a1",
+    "verification": "passed isolated install, payload hashes, three startup modes and persistence",
+    "compiler_sha256": "f02fa0e5f237b47d7ed1edae9b991866ec94fe02af61eb6a73e94f92fe8e0604"
+  },
+  "build_recipe": {
+    "scripts/build-rust-installer.ps1": "b7d2c1d22bcdd3d5690353b587ce3e33e12b9906acb029e782eaa570bdf22492",
+    "packaging/rust-windows/StudyTaskHub-Rust.iss": "534c2260428d5fd4c8b5e159d92c0ffed055ae13177f9762f8b1e56ae3d2448d"
+  },
+  "acceptance": {
+    "isolated_install_exit_code": 0,
+    "payload_files_verified": 9,
+    "uninstall_registration_created": false,
+    "desktop_shortcut_unchanged": true,
+    "existing_installed_exe_unchanged": true,
+    "startup": {
+      "ok": true,
+      "stage": "完成",
+      "runs": [
+        {
+          "mode": "演示启动",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": null
+        },
+        {
+          "mode": "普通首启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        },
+        {
+          "mode": "普通复启",
+          "window": true,
+          "exit_code": 0,
+          "webview_profile": false,
+          "database": {
+            "application_id": "STHR",
+            "user_version": 1,
+            "integrity_check": "ok",
+            "foreign_key_check": 0,
+            "tasks": 0,
+            "platform_sessions": 0
+          }
+        }
+      ],
+      "persistent": true
+    }
+  },
+  "payload_unchanged_after_three_launches": true,
+  "webview_bootstrapper_signature": "Valid; Microsoft Corporation",
+  "production_data_used": false,
+  "not_run": [
+    "缺少 WebView2 的机器上的联网安装",
+    "真实平台账号及 Android 真机；沿用原发布验收边界"
+  ]
+}
